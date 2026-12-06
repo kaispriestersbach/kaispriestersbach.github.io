@@ -423,20 +423,56 @@
         }
 
         .medal-icon {
-            width: 45px;
+            --rim: #e8ba63;
+            --edge: #714813;
+            position: relative;
+            flex: 0 0 45px;
             height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            place-items: center;
             font-size: 22px;
-            margin-right: 15px;
-            background: rgba(255, 193, 7, 0.1);
-            border: 1px solid var(--yellow-dim);
+            line-height: 1;
+            margin: 8px 15px 0 0;
+            border: 1px solid var(--edge);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at 34% 22%, #ffe6a4, #d6a64d 55%, #a37426);
+            box-shadow: inset 1px 2px 1px #fff1bd, inset -1px -2px 1px var(--edge), 0 2px 3px #0008;
+        }
+
+        .medal-icon::before, .medal-icon::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* The folded ribbon ends at the coin's top edge. */
+        .medal-icon::before {
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 9px;
+            background: linear-gradient(70deg, #27546a 30%, #a7ced1 31% 39%, #336879 40% 56%, #183f51 57%);
+            clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
+        }
+
+        .medal-icon::after {
+            inset: 3px;
+            border: 1px solid var(--edge);
+            border-radius: inherit;
+            box-shadow: inset 0 1px 0 var(--rim);
         }
 
         .medal.locked .medal-icon {
-            background: rgba(72, 79, 88, 0.3);
-            border-color: var(--text-secondary);
+            --edge: #555e68;
+            --rim: #65707a;
+            margin-top: 0;
+            background: #303840;
+            box-shadow: inset 0 1px 1px #55616a;
+        }
+
+        .medal.locked .medal-icon::before {
+            display: none;
         }
 
         .medal-info {
