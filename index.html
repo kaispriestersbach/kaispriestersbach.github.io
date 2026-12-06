@@ -728,6 +728,15 @@
             .operator-stats-mini { gap: .45rem; }
         }
         @media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
+        /* Optical centring applies to the artwork, never to its rim or ribbon. */
+        .medal-glyph { transform: translateY(1px); }
+        .medal-wedding::before { background: linear-gradient(70deg,#177f80 32%,#eacda1 32% 45%,#3aa6a1 45% 68%,#146c70 68%); }
+        .ribbon-clasp { position:absolute; bottom:calc(100% - 1px); left:50%; transform:translateX(-50%); z-index:1; min-width:14px; height:10px; text-align:center; font:bold 9px/9px Georgia,serif; color:#412e12; background:#eac67e; border:1px solid #80632f; border-radius:2px; }
+        .log-grid .mission:target::after { content:""; position:absolute; inset:0; pointer-events:none; --mark:var(--yellow-accent); background:linear-gradient(to right,var(--mark) 2px,transparent 2px) top left,linear-gradient(to bottom,var(--mark) 2px,transparent 2px) top left,linear-gradient(to left,var(--mark) 2px,transparent 2px) top right,linear-gradient(to bottom,var(--mark) 2px,transparent 2px) top right,linear-gradient(to right,var(--mark) 2px,transparent 2px) bottom left,linear-gradient(to top,var(--mark) 2px,transparent 2px) bottom left,linear-gradient(to left,var(--mark) 2px,transparent 2px) bottom right,linear-gradient(to top,var(--mark) 2px,transparent 2px) bottom right; background-size:9px 9px; background-repeat:no-repeat; }
+        .origin-heading { display:flex; align-items:center; gap:9px; }
+        .origin-heading h2 { margin:0; }
+        .pixel-mac { display:grid;place-items:center;flex:none;width:44px;height:44px;background:transparent;color:inherit;border:0;cursor:pointer; }
+        .pixel-mac:focus-visible { outline:2px solid var(--yellow-accent); outline-offset:1px; }
     </style>
 </head>
 <body>
@@ -800,7 +809,8 @@
                             <p>I write about these decisions on <a href="https://www.afaik.de/">AFAIK</a>. For my work as a researcher and author, see <a href="https://www.afaik.de/kai-spriestersbach/" hreflang="de">my AFAIK profile</a>.</p>
                         </section>
                         <section id="origin">
-                            <h2>Origin // Dial-up &amp; Shufflepuck</h2>
+                            <div class="origin-heading"><h2>Origin // Dial-up &amp; Shufflepuck</h2>
+                                <button type="button" class="pixel-mac" aria-label="Play one Shufflepuck rally" title="Play one Shufflepuck rally"><svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d5c9aa" d="M5 3h26v21H5zM15 24h6v3h-6zM3 27h30v6H3z"/><path fill="#645f51" d="M6 22h24v2H6zM5 32h26v1H5zM21 29h8v1h-8z"/><path fill="#233533" d="M8 6h20v13H8z"/><path fill="#8eb3a4" d="M10 10h1v5h-1zm15 1h1v5h-1z"/><path class="pixel-puck" fill="#f7ecc2" d="M12 12h2v2h-2z"/></svg></button></div>
                             <p>Around 1990 I played Shufflepuck on an Apple Macintosh II. After the Atari 2600, C64 and Amiga 500, I got my own machine: a Pentium 100 with 8MB of RAM and Windows 95. I dialled into RivalNet before I got on the Internet.</p>
                             <p>I explored the warez scene, played Counter-Strike from Beta 5.2, organised LAN parties and competed in online leagues. I taught myself to build websites. My own projects drew more than 50,000 visitors a day from organic search before I had a name for what I was doing: SEO.</p>
                             <p>I started as a media designer, then worked as a web developer, SEO manager, consultant, author, researcher and Head of AI. Along the way I spent two decades in digital marketing and web development and earned a B.Sc. in E-Commerce (1.9) and an M.Sc. in Web Science (1.1). <a href="https://www.afaik.de/werdegang/" hreflang="de">Full career timeline</a>.</p>
@@ -1036,7 +1046,7 @@
                 <div class="panel-header">Medals Earned</div>
                 <div class="panel-content">
                     <div class="medal">
-                        <div class="medal-icon">📖</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">📖</span><span class="ribbon-clasp">II</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Bestselling Author ×2</div>
                             <div class="medal-desc">Reached Amazon bestseller status twice.</div>
@@ -1045,7 +1055,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🎓</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🎓</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Peer Reviewed</div>
                             <div class="medal-desc">Publish in a peer-reviewed scientific journal</div>
@@ -1054,7 +1064,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🧪</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🧪</span></div>
                         <div class="medal-info">
                             <div class="medal-name">NeurIPS Contributor</div>
                             <div class="medal-desc">Present a poster at the NeurIPS conference</div>
@@ -1063,7 +1073,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🎮</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🎮</span></div>
                         <div class="medal-info">
                             <div class="medal-name">LAN Party Legend</div>
                             <div class="medal-desc">Organize a LAN party with 1,000+ participants</div>
@@ -1072,7 +1082,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🏆</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🏆</span></div>
                         <div class="medal-info">
                             <div class="medal-name">SEO Champion</div>
                             <div class="medal-desc">Win a national SEO contest</div>
@@ -1081,7 +1091,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">❤️</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">❤️</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Lifesaver</div>
                             <div class="medal-desc">Donate stem cells and save a life (DKMS)</div>
@@ -1090,7 +1100,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🎙️</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🎙️</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Voice of Wisdom</div>
                             <div class="medal-desc">Deliver 50+ talks at conferences</div>
@@ -1099,7 +1109,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🎧</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🎧</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Podcast Pioneer</div>
                             <div class="medal-desc">Launch your own podcast</div>
@@ -1108,7 +1118,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">📚</div>
+                        <div class="medal-icon" aria-hidden="true"><svg class="book-shelf" viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><g stroke="#48361e" stroke-width="1"><rect x="2" y="6" width="5" height="14" fill="#40736f"/><rect x="8" y="3" width="5" height="17" fill="#b96348"/><rect x="14" y="5" width="5" height="15" fill="#566689"/><rect x="20" y="8" width="5" height="12" fill="#987238"/></g><path d="M3 9h3m3-3h3m3 2h3m3 3h3" stroke="#f8eacc"/><path d="M1 21h26" stroke="#584323" stroke-width="2"/></svg></div>
                         <div class="medal-info">
                             <div class="medal-name">Four on the Shelf</div>
                             <div class="medal-desc">Publish four non-fiction books on practical AI.</div>
@@ -1116,7 +1126,7 @@
                         <div class="medal-status">✓</div>
                     </div>
                     <div class="medal">
-                        <div class="medal-icon">📜</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">📜</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Wikipedia Notability Unlocked</div>
                             <div class="medal-desc">My fourth nonfiction book met <a href="https://de.wikipedia.org/wiki/Wikipedia:Relevanzkriterien#Autoren">German Wikipedia’s publication threshold for authors</a>. Here’s <a href="https://de.wikipedia.org/wiki/Kai_Spriestersbach">my entry</a>.</div>
@@ -1127,7 +1137,7 @@
 
 
                     <div class="medal">
-                        <div class="medal-icon">💍</div>
+                        <div class="medal-icon medal-wedding" aria-hidden="true"><span class="medal-glyph">💍</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Beach Wedding</div>
                             <div class="medal-desc">We got married on Anse Source d’Argent, La Digue, Seychelles, in 2015.</div>
@@ -1136,7 +1146,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🥂</div>
+                        <div class="medal-icon medal-wedding" aria-hidden="true"><span class="medal-glyph">🥂</span><span class="ribbon-clasp">X</span></div>
                         <div class="medal-info">
                             <div class="medal-name">10 Years in Co-op</div>
                             <div class="medal-desc">We celebrated our tenth wedding anniversary in 2025.</div>
@@ -1145,7 +1155,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🐕</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🐕</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Best Friend</div>
                             <div class="medal-desc">Adopt and raise your own dog</div>
@@ -1154,7 +1164,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🏠</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🏠</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Homestead</div>
                             <div class="medal-desc">Build your own house</div>
@@ -1163,7 +1173,7 @@
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🔪</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🔪</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Bladesmith I</div>
                             <div class="medal-desc">Forge your own knife</div>
@@ -1178,7 +1188,7 @@
                 <div class="panel-content">
 
                     <div class="medal locked">
-                        <div class="medal-icon">🎓</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🎓</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Doctor of Philosophy</div>
                             <div class="medal-desc">Complete a PhD in your field of expertise</div>
@@ -1190,7 +1200,7 @@
                     </div>
 
                     <div class="medal locked">
-                        <div class="medal-icon">🚀</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🚀</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Startup Founder</div>
                             <div class="medal-desc">Build a successful AI-powered company</div>
@@ -1202,7 +1212,7 @@
                     </div>
 
                     <div class="medal locked">
-                        <div class="medal-icon">⚔️</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">⚔️</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Bladesmith II</div>
                             <div class="medal-desc">Forge your own sword</div>
@@ -1211,7 +1221,7 @@
                     </div>
 
                     <div class="medal locked">
-                        <div class="medal-icon">🗡️</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🗡️</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Way of the Blade</div>
                             <div class="medal-desc">Forge your own Katana</div>
@@ -1220,7 +1230,7 @@
                     </div>
 
                     <div class="medal locked" style="border-left-color: var(--red-critical);">
-                        <div class="medal-icon">🎗️</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">🎗️</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Fighting Cancer</div>
                             <div class="medal-desc">Living with CLL — a battle without end, fought every day</div>
@@ -1232,7 +1242,7 @@
                     </div>
 
                     <div class="medal locked">
-                        <div class="medal-icon">💰</div>
+                        <div class="medal-icon" aria-hidden="true"><span class="medal-glyph">💰</span></div>
                         <div class="medal-info">
                             <div class="medal-name">Retirement Ready</div>
                             <div class="medal-desc">Build sufficient financial reserves for retirement</div>
@@ -1276,5 +1286,13 @@
             </div>
         </div>
     </div>
+    <script>
+        const mac = document.querySelector('.pixel-mac');
+        mac.addEventListener('click', () => {
+            const puck = mac.querySelector('.pixel-puck');
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || puck.getAnimations().length) return;
+            puck.animate([{transform:'translate(0,0)'},{transform:'translate(11px,3px)',offset:.52},{transform:'translate(0,0)'}], {duration:620,iterations:1});
+        });
+    </script>
 </body>
 </html>
