@@ -41,9 +41,9 @@
             position: relative;
         }
 
-        body::before {
+        .operator-avatar::before {
             content: '';
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             right: 0;
@@ -56,7 +56,7 @@
                 var(--scanline) 4px
             );
             pointer-events: none;
-            z-index: 1000;
+            z-index: 1;
         }
 
         .container {
@@ -139,6 +139,7 @@
         }
 
         .rank-badge {
+            z-index: 2;
             position: absolute;
             top: -2px;
             left: -2px;
@@ -654,6 +655,43 @@
         .dispatches { list-style: none; }
         .dispatches li + li { margin-top: .8rem; }
         .dispatches time { display: block; color: var(--text-secondary); font-family: monospace; }
+        .operator-header { grid-template-areas: "portrait bio stats" "portrait nav stats"; row-gap: 0; }
+        .operator-avatar { grid-area: portrait; }
+        .operator-info { grid-area: bio; min-width: 0; }
+        .operator-stats-mini { grid-area: stats; }
+        .profile-nav { grid-area: nav; align-self: end; display: flex; flex-wrap: wrap; column-gap: 1rem; }
+        .profile-nav a { display: inline-flex; align-items: center; min-height: 44px; font: 14px 'Share Tech Mono', monospace; }
+        .operator-specialization { max-width: 58ch; font-size: 16px; }
+        .profile-nav a, .operator-specialization a, .loadout-name a { color: var(--blue-info); text-underline-offset: .18em; }
+        a:focus-visible { outline: 2px solid var(--yellow-accent); outline-offset: 3px; }
+        [id] { scroll-margin-block: 1rem; }
+        .briefing-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(20px, 4vw, 64px); }
+        .briefing-grid h2 { font: 600 21px 'Rajdhani', sans-serif; color: var(--yellow-accent); margin-bottom: .6rem; }
+        .briefing-grid p { max-width: 65ch; font-size: 17px; padding: 0; border: 0; }
+        .briefing-grid p:last-child { margin-bottom: 0; }
+        .mission-header { flex-wrap: wrap; }
+        .mission-header::after { content: 'COMPLETE'; margin-left: auto; font: 10px 'Share Tech Mono', monospace; letter-spacing: 1px; color: var(--green-active); }
+        .mission::before { content: none; }
+        @media (max-width: 1024px) {
+            .operator-header { grid-template-columns: 90px minmax(0, 1fr); grid-template-areas: "portrait bio" "nav nav" "stats stats"; text-align: left; gap: 12px; }
+            .operator-avatar { width: 90px; height: 90px; }
+            .operator-class { margin: 0 0 5px; }
+            .operator-stats-mini { margin: 0; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 10px; }
+            .operator-header { padding: 14px; grid-template-columns: 65px minmax(0, 1fr); }
+            .operator-avatar { width: 65px; height: 72px; }
+            .rank-badge { padding: 1px 4px; font-size: 9px; }
+            .operator-callsign { font-size: clamp(15px, 4.5vw, 23px); letter-spacing: .03em; overflow-wrap: anywhere; }
+            .operator-class { padding: 0; background: none; border: none; }
+            .operator-class::before { content: none; }
+            .operator-specialization { margin-top: .3rem; }
+            .hud-bar .status { flex-wrap: wrap; gap: 4px 12px; }
+            .briefing-grid { grid-template-columns: minmax(0, 1fr); }
+            .operator-stats-mini { gap: .45rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
     </style>
 </head>
 <body>
@@ -675,14 +713,17 @@
                 <img src="avatar.png" alt="Kai Spriestersbach" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div class="operator-info">
-                <div class="operator-callsign">KAI SPRIESTERSBACH</div>
+                <h1 class="operator-callsign">Kai Spriestersbach</h1>
                 <div class="operator-class">Head of AI @ REACHX • Applied AI Researcher</div>
                 <div class="operator-class">Author of 4 AI Books • Digital Strategist</div>
                 <div class="operator-specialization">
-                    Making Artificial Intelligence explainable, usable, and trustworthy — 
-                    from research to practical deployment, agency work, and science communication.
+                    At REACHX, I build AI tools with the teams who use them on Monday morning.
+                    My SEO work starts with a question: <a href="#book-mission">Why does an AI answer name one company and leave another out?</a>
                 </div>
             </div>
+            <nav class="profile-nav" aria-label="Profile sections">
+                <a href="#current-mission">Current mission</a><a href="#dispatch-title">Dispatches</a><a href="#origin">Origin</a>
+            </nav>
             <div class="operator-stats-mini">
                 <div class="stat-row">
                     <span class="stat-label">Career Years</span>
@@ -716,29 +757,18 @@
             <div class="panel full-width">
                 <div class="panel-header">Intel Briefing</div>
                 <div class="panel-content">
-                    <div class="intel-text">
-                        <p>
-                            <strong>ORIGIN:</strong> First contact with technology: Apple Macintosh II, Shufflepuck, circa 1990. 
-                            Progression through Atari 2600, C64, Amiga 500 to first personal rig: Pentium 100, 8MB RAM, Windows 95. 
-                            Initial online deployment via RivalNet dial-up before transitioning to full Internet operations.
-                        </p>
-                        <p>
-                            <strong>EARLY OPS:</strong> Warez scene reconnaissance, Counter-Strike combat since Beta 5.2, 
-                            LAN party organization and online league participation. Self-taught web development led to 
-                            organic traffic acquisition exceeding 50,000 daily visitors on personal projects. 
-                            SEO specialization emerged naturally before formal classification existed.
-                        </p>
-                        <p>
-                            <strong>CLASS PROGRESSION:</strong> Media Designer → Web Developer → SEO Manager → 
-                            Consultant → Author → Researcher → Head of AI. Two decades of digital marketing
-                            and web development operations. Academic credentials: B.Sc. E-Commerce (1.9), M.Sc. Web Science (1.1).
-                        </p>
-                        <p>
-                            <strong>CURRENT MISSION:</strong> Head of AI at REACHX in Frankfurt.
-                            I build AI tools with the teams that use them on Monday morning.
-                            I write about what we learn on <a href="https://www.afaik.de/">AFAIK</a>. The longer answer to “where did our search traffic go?”
-                            took a whole book and a co-author.
-                        </p>
+                    <div class="briefing-grid intel-text">
+                        <section id="current-mission">
+                            <h2>Current mission</h2>
+                            <p>A campaign report can tell us which ad brought in more enquiries. Can it tell us where to spend the next euro? When I work on a tool with a marketing team, that’s the part I want us to test.</p>
+                            <p>I write about these decisions on <a href="https://www.afaik.de/">AFAIK</a>. For my work as a researcher and author, see <a href="https://www.afaik.de/kai-spriestersbach/" hreflang="de">my AFAIK profile</a>.</p>
+                        </section>
+                        <section id="origin">
+                            <h2>Origin // Dial-up &amp; Shufflepuck</h2>
+                            <p>Around 1990 I played Shufflepuck on an Apple Macintosh II. After the Atari 2600, C64 and Amiga 500, I got my own machine: a Pentium 100 with 8MB of RAM and Windows 95. I dialled into RivalNet before I got on the Internet.</p>
+                            <p>I explored the warez scene, played Counter-Strike from Beta 5.2, organised LAN parties and competed in online leagues. I taught myself to build websites. My own projects drew more than 50,000 visitors a day from organic search before I had a name for what I was doing: SEO.</p>
+                            <p>I started as a media designer, then worked as a web developer, SEO manager, consultant, author, researcher and Head of AI. Along the way I spent two decades in digital marketing and web development and earned a B.Sc. in E-Commerce (1.9) and an M.Sc. in Web Science (1.1). <a href="https://www.afaik.de/werdegang/" hreflang="de">Full career timeline</a>.</p>
+                        </section>
                     </div>
                 </div>
             </div>
@@ -746,13 +776,13 @@
             <div class="panel full-width">
                 <div class="panel-header">Mission Log</div>
                 <div class="panel-content log-grid">
-                    <div class="mission">
+                    <div class="mission" id="book-mission">
                         <div class="mission-header"><span class="mission-name">📚 Co-op campaign: SEO für KI</span><span class="mission-year">NOV 2026</span></div>
                         <div class="mission-desc">Stefan Gehle and I wrote <a href="https://www.afaik.de/seo-fuer-ki-buch/" lang="de">SEO für KI</a> for people trying to work out why an AI answer mentions one company and skips another. O’Reilly published it on November 26.</div>
                         <div class="mission-rewards">+LOOT: <a href="https://www.afaik.de/geo-buch/">Checklists, worksheets and glossary</a></div>
                     </div>
 
-                    <div class="mission">
+                    <div class="mission" id="mainz-keynote">
                         <div class="mission-header"><span class="mission-name">🎤 Mic check: Mainz</span><span class="mission-year">SEP 2026</span></div>
                         <div class="mission-desc">Gave the <a href="https://www.afaik.de/keynote/">OMT keynote</a> on AI in marketing. The title works better in German: <span lang="de">„AI native oder naiv?“</span></div>
                     </div>
@@ -913,7 +943,7 @@
                     <div class="loadout-item legendary">
                         <div class="loadout-icon">🔎</div>
                         <div class="loadout-info">
-                            <div class="loadout-name">SEO & Information Retrieval</div>
+                            <div class="loadout-name"><a href="#book-mission">SEO & Information Retrieval</a></div>
                             <div class="loadout-bar"><div class="loadout-fill legendary" style="width: 95%"></div></div>
                         </div>
                         <div class="loadout-level">95</div>
@@ -931,7 +961,7 @@
                     <div class="loadout-item epic">
                         <div class="loadout-icon">🎤</div>
                         <div class="loadout-info">
-                            <div class="loadout-name">Public Speaking</div>
+                            <div class="loadout-name"><a href="#mainz-keynote">Public Speaking</a></div>
                             <div class="loadout-bar"><div class="loadout-fill epic" style="width: 88%"></div></div>
                         </div>
                         <div class="loadout-level">88</div>
@@ -1201,7 +1231,7 @@
                 <a href="mailto:kai@afaik.de" class="comms-link">
                     📧 Comms
                 </a>
-                <a href="https://github.com/kaispriestersbach/" class="comms-link" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/kaispriestersbach" class="comms-link" target="_blank" rel="noopener noreferrer">
                     💾 GitHub
                 </a>
             </div>
