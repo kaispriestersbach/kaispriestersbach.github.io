@@ -648,6 +648,12 @@
                 font-size: 24px;
             }
         }
+        .intel-text a, .mission a, .medal-desc a { color: var(--border-highlight); text-underline-offset: .15em; }
+        .mission a:focus-visible, .medal-desc a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+        .log-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 15px; }
+        .dispatches { list-style: none; }
+        .dispatches li + li { margin-top: .8rem; }
+        .dispatches time { display: block; color: var(--text-secondary); font-family: monospace; }
     </style>
 </head>
 <body>
@@ -665,13 +671,13 @@
 
         <div class="operator-header">
             <div class="operator-avatar">
-                <div class="rank-badge">LVL 43</div>
+                <div class="rank-badge">LVL 44</div>
                 <img src="avatar.png" alt="Kai Spriestersbach" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div class="operator-info">
                 <div class="operator-callsign">KAI SPRIESTERSBACH</div>
                 <div class="operator-class">Head of AI @ REACHX • Applied AI Researcher</div>
-                <div class="operator-class">Author of 3 AI Books • Digital Strategist</div>
+                <div class="operator-class">Author of 4 AI Books • Digital Strategist</div>
                 <div class="operator-specialization">
                     Making Artificial Intelligence explainable, usable, and trustworthy — 
                     from research to practical deployment, agency work, and science communication.
@@ -683,8 +689,8 @@
                     <span class="stat-value">20+</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">Books Published</span>
-                    <span class="stat-value">3</span>
+                    <span class="stat-label">AI Books Published</span>
+                    <span class="stat-value">4</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Conference Talks</span>
@@ -696,11 +702,11 @@
                 </div>
                 <div class="xp-container">
                     <div class="xp-header">
-                        <span>NEXT OBJECTIVE: Wikipedia Entry</span>
-                        <span>75%</span>
+                        <span>GERMAN WIKIPEDIA ENTRY: PUBLISHED</span>
+                        <span>✓</span>
                     </div>
                     <div class="xp-bar">
-                        <div class="xp-fill" style="width: 75%"></div>
+                        <div class="xp-fill" style="width: 100%"></div>
                     </div>
                 </div>
             </div>
@@ -729,10 +735,9 @@
                         </p>
                         <p>
                             <strong>CURRENT MISSION:</strong> Head of AI at REACHX in Frankfurt.
-                            Building AI-enabled marketing workflows, evaluating practical tools,
-                            training teams, connecting AI with online marketing practice, and turning
-                            complex technology into clear, useful language. Book #3 deployed:
-                            "Smarter leben mit KI".
+                            I build AI tools with the teams that use them on Monday morning.
+                            I write about what we learn on <a href="https://www.afaik.de/">AFAIK</a>. The longer answer to “where did our search traffic go?”
+                            took a whole book and a co-author.
                         </p>
                     </div>
                 </div>
@@ -740,7 +745,17 @@
 
             <div class="panel full-width">
                 <div class="panel-header">Mission Log</div>
-                <div class="panel-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px;">
+                <div class="panel-content log-grid">
+                    <div class="mission">
+                        <div class="mission-header"><span class="mission-name">📚 Co-op campaign: SEO für KI</span><span class="mission-year">NOV 2026</span></div>
+                        <div class="mission-desc">Stefan Gehle and I wrote <a href="https://www.afaik.de/seo-fuer-ki-buch/" lang="de">SEO für KI</a> for people trying to work out why an AI answer mentions one company and skips another. O’Reilly published it on November 26.</div>
+                        <div class="mission-rewards">+LOOT: <a href="https://www.afaik.de/geo-buch/">Checklists, worksheets and glossary</a></div>
+                    </div>
+
+                    <div class="mission">
+                        <div class="mission-header"><span class="mission-name">🎤 Mic check: Mainz</span><span class="mission-year">SEP 2026</span></div>
+                        <div class="mission-desc">Gave the <a href="https://www.afaik.de/keynote/">OMT keynote</a> on AI in marketing. The title works better in German: <span lang="de">„AI native oder naiv?“</span></div>
+                    </div>
                     <div class="mission">
                         <div class="mission-header">
                             <span class="mission-name">🧠 Smarter Life with AI</span>
@@ -815,6 +830,15 @@
                 </div>
             </div>
 
+            <section class="panel full-width" aria-labelledby="dispatch-title">
+                <div class="panel-header" id="dispatch-title">Field dispatches // German originals</div>
+                <ul class="panel-content dispatches mission">
+                    <li><time datetime="2026-12-04">04 DEC · AFAIK</time><a href="https://www.afaik.de/ki-agenten-gpt-6-1-sol-shellbench/">Downgrade my agents? Reading the ShellBench scores</a></li>
+                    <li><time datetime="2026-12-03">03 DEC · AFAIK</time><a href="https://www.afaik.de/ki-kampagnenreport-budgetentscheidung/">The AI finished the report. Who gets the budget?</a></li>
+                    <li><time datetime="2026-11-30">30 NOV · AFAIK</time><a href="https://www.afaik.de/geo-tools-vergleich/">50 questions, three AI interfaces: comparing 13 GEO tools</a></li>
+                    <li><time datetime="2026-11-25">25 NOV · AHREFS</time><a href="https://ahrefs.com/de/blog/ki-monitoring-prompt-set/">The buying decision your AI monitoring misses</a></li>
+                </ul>
+            </section>
             <div class="panel">
                 <div class="panel-header">Attributes</div>
                 <div class="panel-content">
@@ -822,18 +846,9 @@
                         <div class="combat-stat-icon">🧩</div>
                         <div class="combat-stat-info">
                             <div class="combat-stat-name">Problem Solving</div>
-                            <div class="combat-stat-value">17<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
+                            <div class="combat-stat-value">20<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
                         </div>
-                        <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 85%"></div></div>
-                    </div>
-
-                    <div class="combat-stat">
-                        <div class="combat-stat-icon">🐿️</div>
-                        <div class="combat-stat-info">
-                            <div class="combat-stat-name">ADHD</div>
-                            <div class="combat-stat-value">18<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
-                        </div>
-                        <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 90%"></div></div>
+                        <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 100%"></div></div>
                     </div>
 
                     <div class="combat-stat">
@@ -846,18 +861,18 @@
                     </div>
 
                     <div class="combat-stat">
-                        <div class="combat-stat-icon">☕</div>
+                        <div class="combat-stat-icon">🐿️</div>
                         <div class="combat-stat-info">
-                            <div class="combat-stat-name">Coffee Dependency</div>
-                            <div class="combat-stat-value">19<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
+                            <div class="combat-stat-name">ADHD</div>
+                            <div class="combat-stat-value">18<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
                         </div>
-                        <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 95%"></div></div>
+                        <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 90%"></div></div>
                     </div>
 
                     <div class="combat-stat">
-                        <div class="combat-stat-icon">😴</div>
+                        <div class="combat-stat-icon">☕</div>
                         <div class="combat-stat-info">
-                            <div class="combat-stat-name">Chronic Fatigue</div>
+                            <div class="combat-stat-name">Coffee Dependency</div>
                             <div class="combat-stat-value">12<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
                         </div>
                         <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 60%"></div></div>
@@ -870,6 +885,15 @@
                             <div class="combat-stat-value">4<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
                         </div>
                         <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 20%"></div></div>
+                    </div>
+
+                    <div class="combat-stat">
+                        <div class="combat-stat-icon">😴</div>
+                        <div class="combat-stat-info">
+                            <div class="combat-stat-name">Chronic Fatigue</div>
+                            <div class="combat-stat-value">3<span style="font-size: 14px; color: var(--text-dim);">/20</span></div>
+                        </div>
+                        <div class="combat-stat-bar"><div class="combat-stat-fill" style="width: 15%"></div></div>
                     </div>
                 </div>
             </div>
@@ -1020,26 +1044,36 @@
                     <div class="medal">
                         <div class="medal-icon">📚</div>
                         <div class="medal-info">
-                            <div class="medal-name">Three-Time Author</div>
-                            <div class="medal-desc">Publish three non-fiction books on practical AI</div>
+                            <div class="medal-name">Four on the Shelf</div>
+                            <div class="medal-desc">Publish four non-fiction books on practical AI.</div>
+                        </div>
+                        <div class="medal-status">✓</div>
+                    </div>
+                    <div class="medal">
+                        <div class="medal-icon">📜</div>
+                        <div class="medal-info">
+                            <div class="medal-name">Wikipedia Notability Unlocked</div>
+                            <div class="medal-desc">My fourth nonfiction book met <a href="https://de.wikipedia.org/wiki/Wikipedia:Relevanzkriterien#Autoren">German Wikipedia’s publication threshold for authors</a>. Here’s <a href="https://de.wikipedia.org/wiki/Kai_Spriestersbach">my entry</a>.</div>
+                        </div>
+                        <div class="medal-status">✓</div>
+                    </div>
+
+
+
+                    <div class="medal">
+                        <div class="medal-icon">💍</div>
+                        <div class="medal-info">
+                            <div class="medal-name">Beach Wedding</div>
+                            <div class="medal-desc">We got married on Anse Source d’Argent, La Digue, Seychelles, in 2015.</div>
                         </div>
                         <div class="medal-status">✓</div>
                     </div>
 
                     <div class="medal">
-                        <div class="medal-icon">🇺🇸</div>
+                        <div class="medal-icon">🥂</div>
                         <div class="medal-info">
-                            <div class="medal-name">Stateside</div>
-                            <div class="medal-desc">Travel to the United States of America</div>
-                        </div>
-                        <div class="medal-status">✓</div>
-                    </div>
-
-                    <div class="medal">
-                        <div class="medal-icon">🚗</div>
-                        <div class="medal-info">
-                            <div class="medal-name">Pacific Coast Highway</div>
-                            <div class="medal-desc">Complete a road trip along the US West Coast</div>
+                            <div class="medal-name">10 Years in Co-op</div>
+                            <div class="medal-desc">We celebrated our tenth wedding anniversary in 2025.</div>
                         </div>
                         <div class="medal-status">✓</div>
                     </div>
@@ -1076,20 +1110,6 @@
             <div class="panel">
                 <div class="panel-header">Active Objectives</div>
                 <div class="panel-content">
-                    <div class="medal locked">
-                        <div class="medal-icon">📚</div>
-                        <div class="medal-info">
-                            <div class="medal-name">Wikipedia Worthy</div>
-                            <div class="medal-desc">Earn your own Wikipedia entry (requires 4 non-fiction books)</div>
-                            <div class="progress-mini">
-                                <div class="progress-mini-label">PROGRESS: 3/4 BOOKS</div>
-                                <div class="progress-mini-bar">
-                                    <div class="progress-mini-fill" style="width: 75%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="medal-status">🔄</div>
-                    </div>
 
                     <div class="medal locked">
                         <div class="medal-icon">🎓</div>
@@ -1097,10 +1117,7 @@
                             <div class="medal-name">Doctor of Philosophy</div>
                             <div class="medal-desc">Complete a PhD in your field of expertise</div>
                             <div class="progress-mini">
-                                <div class="progress-mini-label">PROGRESS: 10%</div>
-                                <div class="progress-mini-bar">
-                                    <div class="progress-mini-fill" style="width: 10%"></div>
-                                </div>
+                                <div class="progress-mini-label">PERSONAL QUEST · NO XP ESTIMATE</div>
                             </div>
                         </div>
                         <div class="medal-status">🔄</div>
@@ -1112,10 +1129,10 @@
                             <div class="medal-name">Startup Founder</div>
                             <div class="medal-desc">Build a successful AI-powered company</div>
                             <div class="progress-mini">
-                                <div class="progress-mini-label">STATUS: IN DEVELOPMENT</div>
+                                <div class="progress-mini-label">STATUS: ON HOLD</div>
                             </div>
                         </div>
-                        <div class="medal-status">🔄</div>
+                        <div class="medal-status">⏸</div>
                     </div>
 
                     <div class="medal locked">
@@ -1175,8 +1192,8 @@
                 <a href="https://reachx.de/" class="comms-link" target="_blank" rel="noopener noreferrer">
                     🏢 REACHX
                 </a>
-                <a href="https://www.m-vg.de/mvg/shop/article/25671-smarter-leben-mit-ki/" class="comms-link" target="_blank" rel="noopener noreferrer">
-                    📚 Book #3
+                <a href="https://www.afaik.de/seo-fuer-ki-buch/" class="comms-link" target="_blank" rel="noopener noreferrer">
+                    📚 Book #4
                 </a>
                 <a href="https://www.afaik.de" class="comms-link" target="_blank" rel="noopener noreferrer">
                     🌐 AFAIK.de

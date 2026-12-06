@@ -20,7 +20,7 @@ This project visualizes my professional journey and personal milestones as if th
 ## Setup
 
 1. Clone this repository
-2. Add your avatar image as `avatar.jpg` in the root directory
+2. Open `index.html` in a browser. Keep the included `avatar.png` beside it.
 3. Deploy to GitHub Pages or any static hosting
 
 ## Customization
